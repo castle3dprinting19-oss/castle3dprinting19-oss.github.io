@@ -11,8 +11,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <title>Puente de Señas</title>
-  <script type="module" crossorigin src="./assets/index-BWXUlSD7.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-COQJInGL.css">
+  <script type="module" crossorigin src="./assets/index-CIlD9L04.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Doh2mk0M.css">
 </head>
 <body>
   <header class="top">
@@ -29,13 +29,13 @@
     <!-- SEÑAS → TEXTO -->
     <section id="v-leer" class="view">
       <div class="cam-box" id="leer-cam"></div>
-      <div class="status-row"><span id="leer-status">Cámara apagada</span><button class="icon" id="leer-flip" title="Cambiar cámara"><i data-ic="girar"></i></button></div>
+      <div class="status-row"><span id="leer-status">Cámara apagada</span><span class="row-btns"><button class="icon" id="leer-voz" title="Voz encendida/apagada"><i data-ic="voz"></i></button><button class="icon" id="leer-flip" title="Cambiar cámara"><i data-ic="girar"></i></button></span></div>
       <div id="leer-empty" class="notice hidden">Todavía no hay señas aprendidas. Ve a <b>Entrenar</b> para que los profesores graben las primeras señas, o importa un paquete en <b>Ajustes</b>.</div>
       <div id="leer-last" class="last"></div>
-      <div class="phrase" id="leer-phrase"><span class="ph">Las señas reconocidas aparecerán aquí…</span></div>
+      <div class="phrase" id="leer-phrase"><span class="ph">Las señas reconocidas se dirán en voz alta y aparecerán aquí…</span></div>
       <div id="leer-alts" class="alts"></div>
       <div class="btns">
-        <button class="big primary" id="leer-speak"><i data-ic="voz"></i>Hablar</button>
+        <button class="big primary" id="leer-speak"><i data-ic="voz"></i>Decir frase</button>
         <button class="big" id="leer-undo"><i data-ic="deshacer"></i>Deshacer</button>
         <button class="big" id="leer-clear"><i data-ic="borrar"></i>Borrar</button>
       </div>
@@ -130,7 +130,8 @@
         <h3><i data-ic="ajustes"></i>Reconocimiento</h3>
         <label>Exigencia <input type="range" id="set-sens" min="0.6" max="1.6" step="0.1" /> <span id="set-sens-v"></span></label>
         <p class="hint">Más a la izquierda = solo acepta señas muy claras. Más a la derecha = acepta más, pero se equivoca más.</p>
-        <label class="chk"><input type="checkbox" id="set-auto" /> Decir en voz alta cada seña reconocida</label>
+        <label class="chk"><input type="checkbox" id="set-auto" /> Señas a voz: decir en voz alta cada seña reconocida</label>
+        <label class="chk"><input type="checkbox" id="set-voz" /> Texto a señas: decir en voz alta cada palabra mientras el avatar la hace</label>
       </div>
       <div class="card">
         <h3><i data-ic="globo"></i>Diccionario oficial (con conexión)</h3>
@@ -149,7 +150,7 @@
   </main>
 
   <nav class="tabs">
-    <button data-v="leer" class="on"><i data-ic="camara"></i>Señas a texto</button>
+    <button data-v="leer" class="on"><i data-ic="camara"></i>Señas a voz</button>
     <button data-v="hablar"><i data-ic="texto"></i>Texto a señas</button>
     <button data-v="dicc"><i data-ic="libro"></i>Diccionario</button>
     <button data-v="entrenar"><i data-ic="entrenar"></i>Entrenar</button>
