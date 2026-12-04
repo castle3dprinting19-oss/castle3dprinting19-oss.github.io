@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#080808" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Puente Señas" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Puente de Señas</title>
+  <script type="module" crossorigin src="./assets/index-BWXUlSD7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-COQJInGL.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" id="logo"></span><div><h1>Puente de Señas</h1><small>LSRD · Español · Colegio</small></div></div>
+    <div class="top-right">
+      <span id="net" class="pill">…</span>
+      <span id="who" class="pill pill-who"></span>
+    </div>
+  </header>
+
+  <div id="loading" class="loading hidden"><div class="spin"></div><p>Cargando detector de manos…</p></div>
+
+  <main>
+    <!-- SEÑAS → TEXTO -->
+    <section id="v-leer" class="view">
+      <div class="cam-box" id="leer-cam"></div>
+      <div class="status-row"><span id="leer-status">Cámara apagada</span><button class="icon" id="leer-flip" title="Cambiar cámara"><i data-ic="girar"></i></button></div>
+      <div id="leer-empty" class="notice hidden">Todavía no hay señas aprendidas. Ve a <b>Entrenar</b> para que los profesores graben las primeras señas, o importa un paquete en <b>Ajustes</b>.</div>
+      <div id="leer-last" class="last"></div>
+      <div class="phrase" id="leer-phrase"><span class="ph">Las señas reconocidas aparecerán aquí…</span></div>
+      <div id="leer-alts" class="alts"></div>
+      <div class="btns">
+        <button class="big primary" id="leer-speak"><i data-ic="voz"></i>Hablar</button>
+        <button class="big" id="leer-undo"><i data-ic="deshacer"></i>Deshacer</button>
+        <button class="big" id="leer-clear"><i data-ic="borrar"></i>Borrar</button>
+      </div>
+    </section>
+
+    <!-- TEXTO/VOZ → SEÑAS -->
+    <section id="v-hablar" class="view hidden">
+      <div class="stage">
+        <div id="avatar-slot" class="slot"></div>
+        <video id="offvideo" class="hidden" playsinline muted></video>
+        <a id="offcredit" class="credit hidden" target="_blank" rel="noopener">Video: Diccionario Oficial LSRD (CONADIS · MINERD · ANSORDO)</a>
+      </div>
+      <div id="progress" class="progress"></div>
+      <div class="seq" id="seq"></div>
+      <div class="input-row">
+        <textarea id="txt" rows="2" placeholder="Escribe o dicta lo que quieres decir en señas…"></textarea>
+        <button class="icon big-icon" id="mic" title="Dictar"><i data-ic="mic"></i></button>
+      </div>
+      <div class="btns">
+        <button class="big primary" id="translate"><i data-ic="mano"></i>Traducir a señas</button>
+        <button class="big" id="replay"><i data-ic="repetir"></i>Repetir</button>
+        <select id="speed" class="big"><option value="0.6">Lento</option><option value="0.8">Pausado</option><option value="1" selected>Normal</option></select>
+      </div>
+      <p class="hint">Leyenda: <span class="chip c-local">avatar del colegio</span> <span class="chip c-off">del diccionario oficial</span> <span class="chip c-spell">deletreo</span></p>
+    </section>
+
+    <!-- DICCIONARIO -->
+    <section id="v-dicc" class="view hidden">
+      <div class="search-box"><i data-ic="buscar"></i><input id="q" class="search" placeholder="Buscar palabra…" autocomplete="off" /></div>
+      <h3>Señas del colegio <small id="dicc-local-n"></small></h3>
+      <div id="dicc-local" class="list"></div>
+      <h3>Diccionario oficial LSRD <small id="dicc-off-n"></small></h3>
+      <button class="big" id="dicc-save-all"><i data-ic="bajar"></i>Guardar estas palabras para usar sin internet</button>
+      <div id="dicc-off" class="list"></div>
+    </section>
+
+    <!-- ENTRENAR -->
+    <section id="v-entrenar" class="view hidden">
+      <div id="tr-noname" class="card hidden">
+        <p><b>¿Quién está grabando?</b> Cada seña queda firmada con el nombre del profesor para combinar el trabajo de todos.</p>
+        <input id="tr-name" placeholder="Nombre del profesor/a" /><button class="big primary" id="tr-name-ok">Guardar</button>
+      </div>
+      <div class="form-row">
+        <input id="tr-word" list="words" placeholder="Palabra o frase (ej. baño, agua, ayuda)" autocomplete="off" />
+        <select id="tr-cat">
+          <option>Saludos</option><option>Escuela</option><option>Necesidades</option><option>Familia</option><option>Emociones</option>
+          <option>Comida</option><option>Acciones</option><option>Alfabeto</option><option>Números</option><option>Nombres</option><option selected>Otras</option>
+        </select>
+      </div>
+      <datalist id="words"></datalist>
+      <div class="cam-box" id="tr-cam"></div>
+      <div class="status-row"><span id="tr-status">—</span><button class="icon" id="tr-flip"><i data-ic="girar"></i></button></div>
+      <div class="btns">
+        <button class="big primary" id="tr-rec"><i data-ic="grabar"></i>Empezar a grabar</button>
+        <button class="big" id="tr-ref"><i data-ic="ojo"></i>Ver seña oficial</button>
+      </div>
+      <div class="counter"><b id="tr-count">0</b> / <span id="tr-goal">10</span> repeticiones grabadas en esta sesión</div>
+      <div id="tr-test" class="last"></div>
+      <div id="tr-samples" class="list"></div>
+      <details class="card" id="pend-card" open><summary><b>Señas por grabar</b> <span id="pend-n" class="hint"></span></summary>
+        <p class="hint">Primero las que la revisión marcó como más problemáticas. Meta: 3 profesores distintos, 10 repeticiones cada uno.</p>
+        <div id="pend-list" class="list"></div>
+      </details>
+      <details class="card tips"><summary>Consejos para grabar bien</summary>
+        <ul>
+          <li>Que se vean <b>las dos manos y los hombros</b>; buena luz y fondo sencillo.</li>
+          <li>Haz la seña y <b>mantén la posición final medio segundo</b>. Luego baja las manos o repite.</li>
+          <li>Graba unas <b>10 repeticiones</b> por profesor. Cuantos más profesores graben la misma seña, más fiel será.</li>
+          <li>Varía un poco: más cerca, más lejos, un poco de lado. Así la app reconoce a cualquier persona.</li>
+          <li>Sin grabar, la cámara queda en <b>modo prueba</b>: muestra qué entiende la app.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="v-ajustes" class="view hidden">
+      <div class="card">
+        <h3><i data-ic="usuario"></i>Profesor/a</h3>
+        <input id="set-name" placeholder="Tu nombre" />
+      </div>
+      <div class="card">
+        <h3><i data-ic="paquete"></i>Compartir señas entre profesores</h3>
+        <p>Cada profesor exporta sus grabaciones y las envía (WhatsApp, correo, USB). Al importarlas se <b>suman</b> a las que ya hay, sin borrar nada.</p>
+        <div class="btns">
+          <button class="big" id="exp-mine"><i data-ic="subir"></i>Exportar mis señas</button>
+          <button class="big" id="exp-all"><i data-ic="subir"></i>Exportar todo</button>
+          <button class="big primary" id="imp"><i data-ic="bajar"></i>Importar paquete</button>
+        </div>
+        <div id="stats"></div>
+      </div>
+      <div class="card">
+        <h3><i data-ic="ajustes"></i>Reconocimiento</h3>
+        <label>Exigencia <input type="range" id="set-sens" min="0.6" max="1.6" step="0.1" /> <span id="set-sens-v"></span></label>
+        <p class="hint">Más a la izquierda = solo acepta señas muy claras. Más a la derecha = acepta más, pero se equivoca más.</p>
+        <label class="chk"><input type="checkbox" id="set-auto" /> Decir en voz alta cada seña reconocida</label>
+      </div>
+      <div class="card">
+        <h3><i data-ic="globo"></i>Diccionario oficial (con conexión)</h3>
+        <label class="chk"><input type="checkbox" id="set-online" /> Usar el diccionario oficial cuando haya internet</label>
+        <label class="chk"><input type="checkbox" id="set-arts" /> Omitir artículos (el, la, los, un…) al traducir a señas</label>
+        <p id="idx-info" class="hint"></p>
+        <button class="big" id="idx-refresh"><i data-ic="girar"></i>Actualizar índice</button>
+        <p class="hint">Fuente: Diccionario Oficial de la Lengua de Señas Dominicana — CONADIS, MINERD y ANSORDO. Los videos oficiales se ven en línea desde su sitio y no se copian a la app.</p>
+      </div>
+      <div class="card glove">
+        <h3><i data-ic="guante"></i>Guante traductor <span class="pill">Próximamente</span></h3>
+        <p>La app está preparada para recibir un guante por Bluetooth (sensores de flexión en los dedos + sensor de movimiento). El guante usará el mismo sistema de entrenamiento por profesores.</p>
+      </div>
+      <p class="hint center">Puente de Señas v1.0 · Hecho para la inclusión en el colegio<br>Avatar: Microsoft Rocketbox (licencia MIT) · Detección: Google MediaPipe · Dedos: Kalidokit (MIT)</p>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-v="leer" class="on"><i data-ic="camara"></i>Señas a texto</button>
+    <button data-v="hablar"><i data-ic="texto"></i>Texto a señas</button>
+    <button data-v="dicc"><i data-ic="libro"></i>Diccionario</button>
+    <button data-v="entrenar"><i data-ic="entrenar"></i>Entrenar</button>
+    <button data-v="ajustes"><i data-ic="ajustes"></i>Ajustes</button>
+  </nav>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="icon close" id="modal-close"><i data-ic="cerrar"></i></button>
+      <h2 id="m-title"></h2>
+      <div class="stage small"><div id="m-avatar" class="slot"></div><video id="m-video" class="hidden" playsinline muted controls loop></video></div>
+      <a id="m-credit" class="credit hidden" target="_blank" rel="noopener">Video: Diccionario Oficial LSRD (CONADIS · MINERD · ANSORDO)</a>
+      <div id="m-progress" class="progress"></div>
+      <div class="btns" id="m-btns"></div>
+      <div id="m-samples" class="list"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+</body>
+</html>
